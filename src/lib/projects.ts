@@ -10,8 +10,7 @@ export type MiniProject = Project & {
 
 export const isFeatured = (p: Project): p is FeaturedProject =>
   p.data.tier === "featured";
-export const isMini = (p: Project): p is MiniProject =>
-  p.data.tier === "mini";
+export const isMini = (p: Project): p is MiniProject => p.data.tier === "mini";
 
 const isVisible = ({ data }: Project) => !data.draft || import.meta.env.DEV;
 

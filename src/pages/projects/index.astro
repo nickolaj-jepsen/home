@@ -42,10 +42,7 @@ const miniHref = (p: Project) => p.data.repo ?? p.data.demo ?? null;
               <ul class="featuredList">
                 {featured.map((p) => (
                   <li>
-                    <Box
-                      class="card"
-                      transition:name={`featured-card-${p.id}`}
-                    >
+                    <Box class="card" transition:name={`featured-card-${p.id}`}>
                       {p.data.cover && (
                         <div class="cover">
                           <Image
@@ -65,7 +62,10 @@ const miniHref = (p: Project) => p.data.repo ?? p.data.demo ?? null;
                         <div class="cardFooter">
                           <a class="readMore" href={`/projects/${p.id}`}>
                             Read more
-                            <Icon name="feather:arrow-right" aria-hidden="true" />
+                            <Icon
+                              name="feather:arrow-right"
+                              aria-hidden="true"
+                            />
                           </a>
                           <ProjectLinks
                             title={p.data.title}

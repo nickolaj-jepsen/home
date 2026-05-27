@@ -34,23 +34,25 @@ const published = formatDate(post.data.publishedAt);
         <div class="tocParent">
           <Box class="toc" transition:name="toc-sidebar">
             <nav aria-labelledby="toc-heading">
-              <h2 class="tocLabel" id="toc-heading">Contents</h2>
+              <h2 class="tocLabel" id="toc-heading">
+                Contents
+              </h2>
               <ul>
-              {toc.map((lvl1) => (
-                <li>
-                  <a href={`#${lvl1.id}`}>{lvl1.value}</a>
-                  {lvl1.children.length > 0 && (
-                    <ul>
-                      {lvl1.children.map((lvl2) => (
-                        <li>
-                          <a href={`#${lvl2.id}`}>{lvl2.value}</a>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </li>
-              ))}
-            </ul>
+                {toc.map((lvl1) => (
+                  <li>
+                    <a href={`#${lvl1.id}`}>{lvl1.value}</a>
+                    {lvl1.children.length > 0 && (
+                      <ul>
+                        {lvl1.children.map((lvl2) => (
+                          <li>
+                            <a href={`#${lvl2.id}`}>{lvl2.value}</a>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                ))}
+              </ul>
             </nav>
           </Box>
         </div>

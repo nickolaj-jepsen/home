@@ -5,12 +5,7 @@ interface Props {
   class?: string;
 }
 
-const {
-  tech,
-  label = "Tech stack",
-  class: className,
-  ...rest
-} = Astro.props;
+const { tech, label = "Tech stack", class: className, ...rest } = Astro.props;
 ---
 
 {

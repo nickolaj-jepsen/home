@@ -47,9 +47,7 @@ const linkProps = external
         <div class="feedMain">
           {label && <span class="feedLabel">{label}</span>}
           <span class="feedTitle">{title}</span>
-          {description && (
-            <span class="feedDescription">{description}</span>
-          )}
+          {description && <span class="feedDescription">{description}</span>}
           {published && (
             <time datetime={published.iso} class="feedMeta">
               {published.label}
@@ -67,9 +65,7 @@ const linkProps = external
         <div class="feedMain">
           {label && <span class="feedLabel">{label}</span>}
           <span class="feedTitle">{title}</span>
-          {description && (
-            <span class="feedDescription">{description}</span>
-          )}
+          {description && <span class="feedDescription">{description}</span>}
           {published && (
             <time datetime={published.iso} class="feedMeta">
               {published.label}

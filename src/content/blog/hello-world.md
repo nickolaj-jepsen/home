@@ -16,9 +16,13 @@ draft: true
 ```
 
 # Heading 1
+
 ## Heading 2
+
 ### Heading 3
+
 #### Heading 4
+
 ##### Heading 5
 
 ```
@@ -35,10 +39,9 @@ draft: true
 <h4>Heading 4</h4>
 <h5>Heading 5</h5>
 
-Heading 1
-=
-Heading 2
--
+# Heading 1
+
+## Heading 2
 
 # Text styles
 
@@ -62,14 +65,13 @@ Bold
 
 **The quick brown fox jumps over the lazy dog.**
 
-__The quick brown fox jumps over the lazy dog.__
+**The quick brown fox jumps over the lazy dog.**
 
 <strong>The quick brown fox jumps over the lazy dog.</strong>
 
-
 Italic
 
-*The quick brown fox jumps over the lazy dog.*
+_The quick brown fox jumps over the lazy dog._
 
 _The quick brown fox jumps over the lazy dog._
 
@@ -86,9 +88,9 @@ Blockquotes
 ```
 > The quick brown fox jumps over the lazy dog.
 > The quick brown fox jumps over the lazy dog.
-> 
+>
 > The quick brown fox jumps over the lazy dog.
-> 
+>
 > The quick brown fox jumps over the lazy dog.
 > The quick brown fox jumps over the lazy dog.
 >> The quick brown fox jumps over the lazy dog.
@@ -105,10 +107,12 @@ Blockquotes
 > The quick brown fox jumps over the lazy dog.
 
 > The quick brown fox jumps over the lazy dog.
->> The quick brown fox jumps over the lazy dog.
->>> The quick brown fox jumps over the lazy dog.
+>
+> > The quick brown fox jumps over the lazy dog.
+> >
+> > > The quick brown fox jumps over the lazy dog.
 
-> **The quick brown fox** *jumps over the lazy dog.*
+> **The quick brown fox** _jumps over the lazy dog._
 
 ```
 Monospaced
@@ -142,9 +146,8 @@ Boxed
 
 <table><tr><td>The quick brown fox jumps over the lazy dog.</td></tr></table>
 
-
 ```
-2 <sup>53-1</sup> and -2 <sup>53-1</sup> 
+2 <sup>53-1</sup> and -2 <sup>53-1</sup>
 ```
 
 2 <sup>53-1</sup> and -2 <sup>53-1</sup>
@@ -158,23 +161,20 @@ Subscript <sub>The quick brown fox jumps over the lazy dog.</sub>
 
 Superscript <sup>The quick brown fox jumps over the lazy dog.</sup>
 
-
-
 # Syntax Highlighting
 
 A class method is an instance method of the class object. When a new class is created, an object of type `Class` is initialized and assigned to a global constant (Mobile in this case).
 
-
 ```
 public static String monthNames[] = {"January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"};
 ```
-
 
 ```java
 public static String monthNames[] = {"January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"};
 ```
 
 # Alignments
+
 ```
 <p align="left">
 <img src="https://images.unsplash.com/photo-1415604934674-561df9abf539?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=2772&q=80" width="100" height="100" border="10"/>
@@ -210,7 +210,6 @@ public static String monthNames[] = {"January", "February", "March", "April", "M
 ```
 
 <h3 align="center"> My latest Medium posts </h3>
-
 
 # Tables
 
@@ -244,8 +243,6 @@ The quick brown fox jumps over the lazy dog.
 </tr>
 </table>
 
-
-
 ```
 | Default | Left align | Center align | Right align |
 | - | :- | :-: | -: |
@@ -265,35 +262,32 @@ The quick brown fox jumps over the lazy dog.
 
 Default    | Left align | Center align | Right align
 ---------- | :--------- | :----------: | ----------:
-9999999999 | 9999999999 | 9999999999   | 9999999999 
-999999999  | 999999999  | 999999999    | 999999999  
-99999999   | 99999999   | 99999999     | 99999999   
-9999999    | 9999999    | 9999999      | 9999999 
+9999999999 | 9999999999 | 9999999999   | 9999999999
+999999999  | 999999999  | 999999999    | 999999999
+99999999   | 99999999   | 99999999     | 99999999
+9999999    | 9999999    | 9999999      | 9999999
 ```
-
-| Default | Left align | Center align | Right align |
-| - | :- | :-: | -: |
-| 9999999999 | 9999999999 | 9999999999 | 9999999999 |
-| 999999999 | 999999999 | 999999999 | 999999999 |
-| 99999999 | 99999999 | 99999999 | 99999999 |
-| 9999999 | 9999999 | 9999999 | 9999999 |
-
 
 | Default    | Left align | Center align | Right align |
 | ---------- | :--------- | :----------: | ----------: |
-| 9999999999 | 9999999999 | 9999999999   | 9999999999  |
-| 999999999  | 999999999  | 999999999    | 999999999   |
-| 99999999   | 99999999   | 99999999     | 99999999    |
-| 9999999    | 9999999    | 9999999      | 9999999     |
+| 9999999999 | 9999999999 |  9999999999  |  9999999999 |
+| 999999999  | 999999999  |  999999999   |   999999999 |
+| 99999999   | 99999999   |   99999999   |    99999999 |
+| 9999999    | 9999999    |   9999999    |     9999999 |
 
+| Default    | Left align | Center align | Right align |
+| ---------- | :--------- | :----------: | ----------: |
+| 9999999999 | 9999999999 |  9999999999  |  9999999999 |
+| 999999999  | 999999999  |  999999999   |   999999999 |
+| 99999999   | 99999999   |   99999999   |    99999999 |
+| 9999999    | 9999999    |   9999999    |     9999999 |
 
-Default    | Left align | Center align | Right align
----------- | :--------- | :----------: | ----------:
-9999999999 | 9999999999 | 9999999999   | 9999999999 
-999999999  | 999999999  | 999999999    | 999999999  
-99999999   | 99999999   | 99999999     | 99999999   
-9999999    | 9999999    | 9999999      | 9999999 
-
+| Default    | Left align | Center align | Right align |
+| ---------- | :--------- | :----------: | ----------: |
+| 9999999999 | 9999999999 |  9999999999  |  9999999999 |
+| 999999999  | 999999999  |  999999999   |   999999999 |
+| 99999999   | 99999999   |   99999999   |    99999999 |
+| 9999999    | 9999999    |   9999999    |     9999999 |
 
 ```
 <table>
@@ -327,15 +321,15 @@ Default    | Left align | Center align | Right align
 
 <td>
 
-| A | B | C |
-|--|--|--|
-| 1 | 2 | 3 |
+| A   | B   | C   |
+| --- | --- | --- |
+| 1   | 2   | 3   |
 
 </td><td>
 
-| A | B | C |
-|--|--|--|
-| 1 | 2 | 3 |
+| A   | B   | C   |
+| --- | --- | --- |
+| 1   | 2   | 3   |
 
 </td></tr> </table>
 
@@ -345,10 +339,9 @@ Default    | Left align | Center align | Right align
 | 1 | 2 | 3 <br/> 4 <br/> 5 |
 ```
 
-| A | B | C |
-|---|---|---|
-| 1 | 2 | 3 <br/> 4 <br/> 5 |
-
+| A   | B   | C                 |
+| --- | --- | ----------------- |
+| 1   | 2   | 3 <br/> 4 <br/> 5 |
 
 ```
 <table>
@@ -432,13 +425,11 @@ console.log(fullName); // Dariana Trahan
 [1]: https://github.com/lifeparticle/The-Ultimate-Markdown-Cheat-Sheet
 [Markdown-Cheat-Sheet]: https://github.com/lifeparticle/The-Ultimate-Markdown-Cheat-Sheet
 
-
 ```
 [Example of a relative link](rl.md)
 ```
 
 [Example of a relative link](rl.md)
-
 
 Visit https://github.com/
 
@@ -455,6 +446,7 @@ Visit https://github.com/
 
 [image]: https://images.unsplash.com/photo-1415604934674-561df9abf539?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=100&q=80
 ```
+
 ![alt text][image]
 
 [image]: https://images.unsplash.com/photo-1415604934674-561df9abf539?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=100&q=80
@@ -464,7 +456,6 @@ Visit https://github.com/
 ```
 
 <img src="https://images.unsplash.com/photo-1415604934674-561df9abf539?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=2772&q=80" width="100" height="100" border="10"/>
-
 
 <img src="https://media.giphy.com/media/qLHzYjlA2FW8g/giphy.gif" />
 
@@ -493,17 +484,14 @@ Visit https://github.com/
     1. Second level
 ```
 
-
 1. First level
-    1. Second level
-        - Third level
-            - Fourth level
+   1. Second level
+      - Third level
+        - Fourth level
 2. First level
-    1. Second level
+   1. Second level
 3. First level
-    1. Second level
-
-
+   1. Second level
 
 ```
 * 1
@@ -520,20 +508,18 @@ Visit https://github.com/
 - 3
 ```
 
+- 1
+- 2
+- 3
+
 * 1
 * 2
 * 3
-
-+ 1
-+ 2
-+ 3
-
 
 - 1
 - 2
 - 3
 
-
 ```
 - First level
     - Second level
@@ -546,13 +532,13 @@ Visit https://github.com/
 ```
 
 - First level
-    - Second level
-        - Third level
-            - Fourth level
+  - Second level
+    - Third level
+      - Fourth level
 - First level
-    - Second level
+  - Second level
 - First level
-    - Second level
+  - Second level
 
 ```
 <ul>
@@ -608,7 +594,6 @@ Visit https://github.com/
 
 # Collapsible items (28 July 2023)
 
-
 ```
 <details>
   <summary>Markdown</summary>
@@ -623,14 +608,11 @@ Visit https://github.com/
 <details>
   <summary>Markdown</summary>
 
--  <kbd>[Markdown Editor](https://binarytree.dev/me)</kbd>
--  <kbd>[Table Of Content](https://binarytree.dev/toc)</kbd>
--  <kbd>[Markdown Table Generator](https://binarytree.dev/md_table_generator)</kbd>
+- <kbd>[Markdown Editor](https://binarytree.dev/me)</kbd>
+- <kbd>[Table Of Content](https://binarytree.dev/toc)</kbd>
+- <kbd>[Markdown Table Generator](https://binarytree.dev/md_table_generator)</kbd>
 
 </details>
-
-
-
 
 # Horizontal Rule
 
@@ -642,19 +624,17 @@ ___
 
 ---
 
-***
+---
 
-___
+---
 
 # Diagrams (19 July 2022)
-
 
 ```
 pie
 "Movies" : 80
 "TV shows" : 20
 ```
-
 
 ```mermaid
 pie
@@ -678,7 +658,6 @@ $$
 x = {-b \pm \sqrt{b^2-4ac} \over 2a}
 $$
 
-
 # Miscellaneous
 
 <!--
@@ -700,19 +679,21 @@ Lorem ipsum dolor sit amet
 _   Underscore`
 ```
 
-*   Asterisk
-    \   Backslash
-    `   Backtick
-    {}  Curly braces
-    .   Dot
-    !   Exclamation mark
-#   Hash symbol
--   Hyphen symbol
-    ()  Parentheses
-+   Plus symbol
-    []  Square brackets
-    _   Underscore
+- Asterisk
+  \ Backslash
+  ` Backtick
+  {} Curly braces
+  . Dot
+  ! Exclamation mark
 
+# Hash symbol
+
+- Hyphen symbol
+  () Parentheses
+
+* Plus symbol
+  [] Square brackets
+  \_ Underscore
 
 ```
 \*   Asterisk
@@ -729,25 +710,24 @@ _   Underscore`
 \_   Underscore
 ```
 
-\*   Asterisk
-\\   Backslash
-\`   Backtick
-\{}  Curly braces
-\.   Dot
-\!   Exclamation mark
-\#   Hash symbol
-\-   Hyphen symbol
-\()  Parentheses
-\+   Plus symbol
-\[]  Square brackets
-\_   Underscore
+\* Asterisk
+\\ Backslash
+\` Backtick
+\{} Curly braces
+\. Dot
+\! Exclamation mark
+\# Hash symbol
+\- Hyphen symbol
+\() Parentheses
+\+ Plus symbol
+\[] Square brackets
+\_ Underscore
 
 ```
 :octocat:
 ```
 
 :octocat:
-
 
 ```
 @lifeparticle
