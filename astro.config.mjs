@@ -10,7 +10,7 @@ export default defineConfig({
         provider: fontProviders.google(),
         name: "Rubik",
         cssVariable: "--font-brand",
-        weights: [400, 500, 700],
+        weights: [400, 700],
       },
       {
         provider: fontProviders.google(),

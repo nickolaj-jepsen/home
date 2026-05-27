@@ -19,19 +19,23 @@ interface Props {
 const { post } = Astro.props;
 const { Content, headings } = await render(post);
 const toc = buildToc(headings);
+
+const dateFormatter = new Intl.DateTimeFormat("en-GB", { dateStyle: "long" });
+const publishedAtIso = post.data.publishedAt.toISOString().slice(0, 10);
+const publishedAtLabel = dateFormatter.format(post.data.publishedAt);
 ---
 
-<Layout title={post.data.title}>
+<Layout title={post.data.title} description={post.data.description}>
   <div class="wrapper">
     <Box class="header">
       <h1>{post.data.title}</h1>
-      <span class="author">
-        Author:{" "}
-        <a href="/" class="authorLink">
-          <Logo class="authorImage" role="img" aria-label="" />
+      <div class="meta">
+        <a href="/" class="homeLink">
+          <Logo class="homeLogo" role="img" aria-label="Nickolaj Jepsen" />
           Nickolaj Jepsen
         </a>
-      </span>
+        <time datetime={publishedAtIso}>{publishedAtLabel}</time>
+      </div>
     </Box>
     {
       toc.length > 0 && (
@@ -59,6 +63,29 @@ const toc = buildToc(headings);
       )
     }
     <Box class="body">
+      {
+        toc.length > 0 && (
+          <details class="tocMobile">
+            <summary>Table of contents</summary>
+            <ul>
+              {toc.map((lvl1) => (
+                <li>
+                  <a href={`#${lvl1.id}`}>{lvl1.value}</a>
+                  {lvl1.children.length > 0 && (
+                    <ul>
+                      {lvl1.children.map((lvl2) => (
+                        <li>
+                          <a href={`#${lvl2.id}`}>{lvl2.value}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </details>
+        )
+      }
       <Content />
     </Box>
   </div>
@@ -69,7 +96,7 @@ const toc = buildToc(headings);
     --blog-width: 800px;
 
     min-height: 100%;
-    padding: 20px 20px;
+    padding: var(--space-6) var(--space-6);
     width: var(--blog-width);
     max-width: 100%;
     position: relative;
@@ -78,7 +105,7 @@ const toc = buildToc(headings);
   .header {
     margin: 0 80px -40px 20px;
     background-color: var(--color-bg-alt);
-    z-index: 12;
+    z-index: var(--z-overlay);
     width: fit-content;
     position: relative;
   }
@@ -88,26 +115,28 @@ const toc = buildToc(headings);
     margin-bottom: 100px;
     overflow-wrap: break-word;
     overflow: hidden;
-    z-index: 0;
+    z-index: var(--z-base);
     position: relative;
   }
 
-  .author {
+  .meta {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
     font-size: 0.9rem;
+    color: var(--color-fg-muted);
   }
 
-  .authorLink {
-    font-weight: bold;
-    display: flex;
-    justify-content: center;
-    align-content: baseline;
-    font: var(--font-brand);
+  .homeLink {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-family: var(--font-brand);
     font-weight: 700;
   }
 
-  .authorImage {
-    margin-left: 2px;
+  .homeLogo {
     height: 20px;
     width: 20px;
     object-fit: contain;
@@ -132,7 +161,7 @@ const toc = buildToc(headings);
     top: 40px;
     max-height: calc(100vh - 80px);
     overflow-y: auto;
-    z-index: 1;
+    z-index: var(--z-raised);
     left: 0;
     background-color: var(--color-bg-alt);
   }
@@ -148,6 +177,10 @@ const toc = buildToc(headings);
 
     .tocParent {
       display: block;
+    }
+
+    .tocMobile {
+      display: none;
     }
   }
 </style>

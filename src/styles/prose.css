@@ -12,13 +12,19 @@
   margin-top: 0;
 }
 
+@media (min-width: 1050px) {
+  .body > .tocMobile + * {
+    margin-top: 0;
+  }
+}
+
 .body h1,
 .body h2,
 .body h3,
 .body h4,
 .body h5,
 .body h6 {
-  margin-top: 2em;
+  margin-top: 1.25em;
   margin-bottom: 0.5em;
   line-height: 1.25;
   scroll-margin-top: 1rem;
@@ -51,7 +57,7 @@
 .body :not(pre) > code {
   background: var(--color-ui);
   padding: 0.15em 0.4em;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   font-size: 0.9em;
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   word-break: break-word;
@@ -59,7 +65,7 @@
 
 .body pre {
   padding: 1em 1.25em;
-  border-radius: var(--border-radius);
+  border-radius: var(--radius);
   border: 1px solid var(--color-ui);
   overflow-x: auto;
   font-size: 0.9rem;
@@ -75,7 +81,7 @@
 .body blockquote {
   border-left: 4px solid var(--color-accent);
   padding: 0.25em 1em;
-  color: rgba(218, 216, 206, 0.85);
+  color: var(--color-fg-muted);
   font-style: italic;
 }
 
@@ -106,7 +112,7 @@
   width: 100%;
   border-collapse: collapse;
   margin: 1.5em 0;
-  border-radius: var(--border-radius);
+  border-radius: var(--radius);
   overflow: hidden;
   overflow-x: auto;
   max-width: 100%;
@@ -132,7 +138,7 @@
 .body img {
   max-width: 100%;
   height: auto;
-  border-radius: var(--border-radius);
+  border-radius: var(--radius);
   margin: 0.5em 0;
 }
 
@@ -145,7 +151,7 @@
 .body kbd {
   background: var(--color-ui);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   padding: 0.1em 0.4em;
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   font-size: 0.85em;
@@ -154,7 +160,7 @@
 
 .body details {
   border: 1px solid var(--color-ui);
-  border-radius: var(--border-radius);
+  border-radius: var(--radius);
   padding: 0.5em 1em;
 }
 

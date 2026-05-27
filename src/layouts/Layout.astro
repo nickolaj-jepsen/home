@@ -1,7 +1,8 @@
 ---
-import { Font } from "astro:assets";
+import { Font, Picture } from "astro:assets";
 import "../styles/reset.css";
 import "../styles/main.css";
+import background from "../assets/background.jpg";
 
 interface Props {
   title?: string;
@@ -27,11 +28,15 @@ const {
   <body>
     <div class="wrapper"><slot /></div>
     <div class="background">
-      <img
-        src="/background-min.jpg"
-        alt="background"
-        class="image"
-        onload="this.classList.add('loaded')"
+      <Picture
+        src={background}
+        formats={["avif", "webp"]}
+        widths={[1280, 1920, 2560, 3200, 4000]}
+        sizes="(min-width: 1500px) 2560px, (min-width: 800px) 1920px, 100vw"
+        quality={75}
+        alt=""
+        loading="eager"
+        fetchpriority="low"
       />
     </div>
   </body>
@@ -46,7 +51,7 @@ const {
     position: absolute;
     width: 100%;
     min-height: 100%;
-    z-index: 1;
+    z-index: var(--z-raised);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -59,19 +64,17 @@ const {
     left: 0;
     width: 100%;
     height: 100%;
-    z-index: 0;
+    z-index: var(--z-base);
   }
 
-  .image {
+  .background picture,
+  .background img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    object-position: top;
-    opacity: 0;
-    transition: opacity 0.5s ease-in;
   }
 
-  .image.loaded {
-    opacity: 1;
+  .background img {
+    object-fit: cover;
+    object-position: top;
   }
 </style>

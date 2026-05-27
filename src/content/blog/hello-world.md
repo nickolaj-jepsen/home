@@ -1,5 +1,7 @@
 ---
 title: Hello world - Test post
+description: A markdown rendering test post covering every prose element the site styles.
+publishedAt: 2023-08-16
 draft: true
 ---
 

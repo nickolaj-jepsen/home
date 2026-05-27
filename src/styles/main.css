@@ -5,9 +5,28 @@
     --color-bg-alt: #282726;
     --color-ui: #343331;
     --color-fg: #DAD8CE;
+    --color-fg-muted: rgba(218, 216, 206, 0.7);
 
-    --border-radius: 8px;
+    --radius-sm: 4px;
+    --radius: 8px;
+
     --box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+
+    --z-base: 0;
+    --z-raised: 1;
+    --z-overlay: 10;
+
+    --transition-fast: 0.1s ease-in;
+    --transition-slow: 0.5s ease-in;
 }
 
 html {
