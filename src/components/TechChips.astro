@@ -1,0 +1,47 @@
+---
+interface Props {
+  tech: string[];
+  label?: string;
+  class?: string;
+}
+
+const {
+  tech,
+  label = "Tech stack",
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+{
+  tech.length > 0 && (
+    <ul class:list={["chips", className]} aria-label={label} {...rest}>
+      {tech.map((t) => (
+        <li>
+          <span class="chip">{t}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  .chips {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .chip {
+    display: inline-block;
+    padding: 0.15rem var(--space-2);
+    border-radius: var(--radius-sm);
+    background-color: var(--chip-bg, var(--color-ui));
+    color: var(--color-fg);
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+</style>

@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
+import { formatDate } from "../lib/date";
 
 interface Props {
   href?: string;
@@ -24,9 +25,7 @@ const {
   transitionName,
 } = Astro.props;
 
-const dateFormatter = new Intl.DateTimeFormat("en-GB", { dateStyle: "long" });
-const publishedAtIso = publishedAt?.toISOString().slice(0, 10);
-const publishedAtLabel = publishedAt && dateFormatter.format(publishedAt);
+const published = publishedAt && formatDate(publishedAt);
 
 const linkProps = external
   ? { target: "_blank", rel: "noopener noreferrer" }
@@ -51,9 +50,9 @@ const linkProps = external
           {description && (
             <span class="feedDescription">{description}</span>
           )}
-          {publishedAtIso && (
-            <time datetime={publishedAtIso} class="feedMeta">
-              {publishedAtLabel}
+          {published && (
+            <time datetime={published.iso} class="feedMeta">
+              {published.label}
             </time>
           )}
         </div>
@@ -71,9 +70,9 @@ const linkProps = external
           {description && (
             <span class="feedDescription">{description}</span>
           )}
-          {publishedAtIso && (
-            <time datetime={publishedAtIso} class="feedMeta">
-              {publishedAtLabel}
+          {published && (
+            <time datetime={published.iso} class="feedMeta">
+              {published.label}
             </time>
           )}
         </div>

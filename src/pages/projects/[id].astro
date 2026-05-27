@@ -3,14 +3,16 @@ import { Image } from "astro:assets";
 import { render } from "astro:content";
 import { Icon } from "astro-icon/components";
 import Layout from "../../layouts/Layout.astro";
-import Box from "../../components/Box.astro";
-import Logo from "../../assets/logo.svg";
+import PageHeader from "../../components/PageHeader.astro";
+import PageBody from "../../components/PageBody.astro";
+import TechChips from "../../components/TechChips.astro";
+import ProjectLinks from "../../components/ProjectLinks.astro";
 import {
   getAllProjects,
   isFeatured,
   type FeaturedProject,
 } from "../../lib/projects";
-import "../../styles/prose.css";
+import { formatDate } from "../../lib/date";
 
 export async function getStaticPaths() {
   const projects = await getAllProjects();
@@ -26,68 +28,24 @@ interface Props {
 const { project } = Astro.props;
 const { Content } = await render(project);
 
-const dateFormatter = new Intl.DateTimeFormat("en-GB", { dateStyle: "long" });
-const publishedAtIso = project.data.publishedAt.toISOString().slice(0, 10);
-const publishedAtLabel = dateFormatter.format(project.data.publishedAt);
+const published = formatDate(project.data.publishedAt);
 ---
 
 <Layout title={project.data.title} description={project.data.description}>
   <div class="wrapper">
-    <Box class="header" transition:name="header-card">
-      <h1>{project.data.title}</h1>
-      <div class="meta">
-        <a href="/" class="homeLink">
-          <Logo
-            class="homeLogo"
-            role="img"
-            aria-label="Nickolaj Jepsen"
-          />
-          Nickolaj Jepsen
-        </a>
-        <time datetime={publishedAtIso}>{publishedAtLabel}</time>
-        <a href="/projects" class="backLink">
-          <Icon name="feather:arrow-left" aria-hidden="true" />
-          Projects
-        </a>
-        {
-          project.data.tech && project.data.tech.length > 0 && (
-            <ul class="chips" aria-label="Tech stack">
-              {project.data.tech.map((t) => (
-                <li>
-                  <span class="chip">{t}</span>
-                </li>
-              ))}
-            </ul>
-          )
-        }
-        {
-          (project.data.repo || project.data.demo) && (
-            <span class="metaLinks">
-              {project.data.repo && (
-                <a
-                  href={project.data.repo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${project.data.title} source on GitHub`}
-                >
-                  <Icon name="feather:github" aria-hidden="true" />
-                </a>
-              )}
-              {project.data.demo && (
-                <a
-                  href={project.data.demo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${project.data.title} live demo`}
-                >
-                  <Icon name="feather:external-link" aria-hidden="true" />
-                </a>
-              )}
-            </span>
-          )
-        }
-      </div>
-    </Box>
+    <PageHeader title={project.data.title} class="header">
+      <time datetime={published.iso}>{published.label}</time>
+      <a href="/projects" class="backLink">
+        <Icon name="feather:arrow-left" aria-hidden="true" />
+        Projects
+      </a>
+      {project.data.tech && <TechChips tech={project.data.tech} />}
+      <ProjectLinks
+        title={project.data.title}
+        repo={project.data.repo}
+        demo={project.data.demo}
+      />
+    </PageHeader>
     {
       project.data.cover && (
         <div class="cover">
@@ -100,31 +58,23 @@ const publishedAtLabel = dateFormatter.format(project.data.publishedAt);
         </div>
       )
     }
-    <Box class="body" transition:name={`featured-card-${project.id}`}>
+    <PageBody prose transitionName={`featured-card-${project.id}`}>
       <Content />
-    </Box>
+    </PageBody>
   </div>
 </Layout>
 
 <style>
   .wrapper {
-    --blog-width: 800px;
-
     min-height: 100%;
     padding: var(--space-6) var(--space-6);
-    width: var(--blog-width);
+    width: var(--page-width);
     max-width: 100%;
     position: relative;
   }
 
   .header {
-    padding-top: var(--space-6);
-    padding-bottom: var(--space-6);
-    margin: 0 80px -40px 20px;
-    background-color: var(--color-bg-alt);
-    z-index: var(--z-overlay);
-    width: fit-content;
-    position: relative;
+    margin-right: 80px;
   }
 
   .cover {
@@ -140,38 +90,6 @@ const publishedAtLabel = dateFormatter.format(project.data.publishedAt);
     width: 100%;
     height: auto;
     display: block;
-  }
-
-  .body {
-    padding-top: 50px;
-    margin-bottom: 100px;
-    overflow-wrap: break-word;
-    overflow: hidden;
-    z-index: var(--z-base);
-    position: relative;
-  }
-
-  .meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-3);
-    font-size: 0.9rem;
-    color: var(--color-fg-muted);
-  }
-
-  .homeLink {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-1);
-    font-family: var(--font-brand);
-    font-weight: 700;
-  }
-
-  .homeLogo {
-    height: 20px;
-    width: 20px;
-    object-fit: contain;
   }
 
   .backLink {
@@ -198,42 +116,4 @@ const publishedAtLabel = dateFormatter.format(project.data.publishedAt);
     transform: translateX(-2px);
   }
 
-  .chips {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-  }
-
-  .chip {
-    display: inline-block;
-    padding: 0.15rem var(--space-2);
-    border-radius: var(--radius-sm);
-    background-color: var(--color-ui);
-    color: var(--color-fg);
-    font-size: 0.75rem;
-    line-height: 1.4;
-  }
-
-  .metaLinks {
-    display: inline-flex;
-    gap: var(--space-3);
-  }
-
-  .metaLinks a {
-    display: inline-flex;
-    color: var(--color-fg);
-    transition: color var(--transition-fast);
-  }
-
-  .metaLinks a:hover {
-    color: var(--color-accent);
-  }
-
-  .metaLinks svg {
-    width: 1.1rem;
-    height: 1.1rem;
-  }
 </style>

@@ -1,0 +1,39 @@
+---
+import Box from "./Box.astro";
+import "../styles/prose.css";
+
+interface Props {
+  transitionName: string;
+  prose?: boolean;
+  class?: string;
+}
+
+const {
+  transitionName,
+  prose = false,
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+<Box
+  class:list={["pageBody", { prose }, className]}
+  transition:name={transitionName}
+  {...rest}
+>
+  <slot />
+</Box>
+
+<style>
+  .pageBody {
+    padding-top: 50px;
+    margin-bottom: 100px;
+    overflow-wrap: break-word;
+    overflow: hidden;
+    z-index: var(--z-base);
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    margin-inline: auto;
+  }
+</style>

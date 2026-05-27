@@ -1,0 +1,75 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface Props {
+  title: string;
+  repo?: string;
+  demo?: string;
+  size?: "sm" | "md" | "lg";
+  class?: string;
+}
+
+const {
+  title,
+  repo,
+  demo,
+  size = "md",
+  class: className,
+  ...rest
+} = Astro.props;
+
+const sizes = { sm: "1rem", md: "1.1rem", lg: "1.2rem" } as const;
+---
+
+{
+  (repo || demo) && (
+    <span
+      class:list={["projectLinks", className]}
+      style={`--project-link-size: ${sizes[size]}`}
+      {...rest}
+    >
+      {repo && (
+        <a
+          href={repo}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${title} source on GitHub`}
+        >
+          <Icon name="feather:github" aria-hidden="true" />
+        </a>
+      )}
+      {demo && (
+        <a
+          href={demo}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${title} live demo`}
+        >
+          <Icon name="feather:external-link" aria-hidden="true" />
+        </a>
+      )}
+    </span>
+  )
+}
+
+<style>
+  .projectLinks {
+    display: inline-flex;
+    gap: var(--space-3);
+  }
+
+  .projectLinks a {
+    display: inline-flex;
+    color: var(--color-fg);
+    transition: color var(--transition-fast);
+  }
+
+  .projectLinks a:hover {
+    color: var(--color-accent);
+  }
+
+  .projectLinks :global(svg) {
+    width: var(--project-link-size);
+    height: var(--project-link-size);
+  }
+</style>

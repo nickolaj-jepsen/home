@@ -3,7 +3,10 @@ import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import Layout from "../../layouts/Layout.astro";
 import Box from "../../components/Box.astro";
-import Logo from "../../assets/logo.svg";
+import PageHeader from "../../components/PageHeader.astro";
+import PageBody from "../../components/PageBody.astro";
+import TechChips from "../../components/TechChips.astro";
+import ProjectLinks from "../../components/ProjectLinks.astro";
 import {
   getFeaturedProjects,
   getMiniProjects,
@@ -24,29 +27,15 @@ const miniHref = (p: Project) => p.data.repo ?? p.data.demo ?? null;
   description="Selected projects, experiments, and one-offs by Nickolaj Jepsen."
 >
   <div class="wrapper">
-    <div class="headerStack">
-      <Box class="header" transition:name="header-card">
-        <h1>Projects</h1>
-        <div class="meta">
-          <a href="/" class="homeLink">
-            <Logo
-              class="homeLogo"
-              role="img"
-              aria-label="Nickolaj Jepsen"
-            />
-            Nickolaj Jepsen
-          </a>
-        </div>
-      </Box>
-    </div>
+    <PageHeader title="Projects" />
 
     {
       isEmpty ? (
-        <Box class="empty">
+        <PageBody class="empty" transitionName="projects-card">
           <p>Nothing here yet.</p>
-        </Box>
+        </PageBody>
       ) : (
-        <Box class="body" transition:name="projects-card">
+        <PageBody class="body" transitionName="projects-card">
           {featured.length > 0 && (
             <section class="section">
               <h2 class="sectionLabel">Featured</h2>
@@ -72,44 +61,18 @@ const miniHref = (p: Project) => p.data.repo ?? p.data.demo ?? null;
                           <a href={`/projects/${p.id}`}>{p.data.title}</a>
                         </h3>
                         <p class="cardDescription">{p.data.description}</p>
-                        {p.data.tech && p.data.tech.length > 0 && (
-                          <ul class="chips" aria-label="Tech stack">
-                            {p.data.tech.map((t) => (
-                              <li>
-                                <span class="chip">{t}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        )}
+                        {p.data.tech && <TechChips tech={p.data.tech} />}
                         <div class="cardFooter">
                           <a class="readMore" href={`/projects/${p.id}`}>
                             Read more
                             <Icon name="feather:arrow-right" aria-hidden="true" />
                           </a>
-                          {(p.data.repo || p.data.demo) && (
-                            <div class="cardLinks">
-                              {p.data.repo && (
-                                <a
-                                  href={p.data.repo}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  aria-label={`${p.data.title} source on GitHub`}
-                                >
-                                  <Icon name="feather:github" aria-hidden="true" />
-                                </a>
-                              )}
-                              {p.data.demo && (
-                                <a
-                                  href={p.data.demo}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  aria-label={`${p.data.title} live demo`}
-                                >
-                                  <Icon name="feather:external-link" aria-hidden="true" />
-                                </a>
-                              )}
-                            </div>
-                          )}
+                          <ProjectLinks
+                            title={p.data.title}
+                            repo={p.data.repo}
+                            demo={p.data.demo}
+                            size="lg"
+                          />
                         </div>
                       </div>
                     </Box>
@@ -141,48 +104,23 @@ const miniHref = (p: Project) => p.data.repo ?? p.data.demo ?? null;
                             p.data.title
                           )}
                         </h3>
-                        {(p.data.repo || p.data.demo) && (
-                          <div class="miniLinks">
-                            {p.data.repo && (
-                              <a
-                                href={p.data.repo}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label={`${p.data.title} source on GitHub`}
-                              >
-                                <Icon name="feather:github" aria-hidden="true" />
-                              </a>
-                            )}
-                            {p.data.demo && (
-                              <a
-                                href={p.data.demo}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label={`${p.data.title} live demo`}
-                              >
-                                <Icon name="feather:external-link" aria-hidden="true" />
-                              </a>
-                            )}
-                          </div>
-                        )}
+                        <ProjectLinks
+                          title={p.data.title}
+                          repo={p.data.repo}
+                          demo={p.data.demo}
+                          size="sm"
+                          class="miniLinks"
+                        />
                       </div>
                       <p class="miniDescription">{p.data.description}</p>
-                      {p.data.tech && p.data.tech.length > 0 && (
-                        <ul class="chips" aria-label="Tech stack">
-                          {p.data.tech.map((t) => (
-                            <li>
-                              <span class="chip">{t}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
+                      {p.data.tech && <TechChips tech={p.data.tech} />}
                     </li>
                   );
                 })}
               </ul>
             </section>
           )}
-        </Box>
+        </PageBody>
       )
     }
   </div>
@@ -190,52 +128,10 @@ const miniHref = (p: Project) => p.data.repo ?? p.data.demo ?? null;
 
 <style>
   .wrapper {
-    width: min(900px, 100%);
+    width: var(--page-width);
+    max-width: 100%;
     padding: var(--space-6);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-8);
     min-height: 100%;
-  }
-
-  .headerStack {
-    position: relative;
-    align-self: flex-start;
-    margin: 0 0 -50px 20px;
-    max-width: calc(100% - 20px);
-  }
-
-  .header {
-    position: relative;
-    z-index: var(--z-overlay);
-    padding-top: var(--space-6);
-    padding-bottom: var(--space-6);
-    background-color: var(--color-bg-alt);
-    width: fit-content;
-  }
-
-  .meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-3);
-    font-size: 0.9rem;
-    color: var(--color-fg-muted);
-    margin-top: var(--space-3);
-  }
-
-  .homeLink {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-1);
-    font-family: var(--font-brand);
-    font-weight: 700;
-  }
-
-  .homeLogo {
-    height: 20px;
-    width: 20px;
-    object-fit: contain;
   }
 
   .empty {
@@ -274,6 +170,7 @@ const miniHref = (p: Project) => p.data.repo ?? p.data.demo ?? null;
   }
 
   .card {
+    --chip-bg: var(--color-bg);
     display: grid;
     gap: var(--space-4);
     grid-template-columns: 1fr;
@@ -323,25 +220,6 @@ const miniHref = (p: Project) => p.data.repo ?? p.data.demo ?? null;
     color: var(--color-fg-muted);
   }
 
-  .chips {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-  }
-
-  .chip {
-    display: inline-block;
-    padding: 0.15rem var(--space-2);
-    border-radius: var(--radius-sm);
-    background-color: var(--color-bg);
-    color: var(--color-fg);
-    font-size: 0.75rem;
-    line-height: 1.4;
-  }
-
   .cardFooter {
     margin-top: var(--space-1);
     display: flex;
@@ -373,26 +251,6 @@ const miniHref = (p: Project) => p.data.repo ?? p.data.demo ?? null;
 
   .readMore:hover svg {
     transform: translateX(2px);
-  }
-
-  .cardLinks {
-    display: flex;
-    gap: var(--space-3);
-  }
-
-  .cardLinks a {
-    display: inline-flex;
-    color: var(--color-fg);
-    transition: color var(--transition-fast);
-  }
-
-  .cardLinks a:hover {
-    color: var(--color-accent);
-  }
-
-  .cardLinks svg {
-    width: 1.2rem;
-    height: 1.2rem;
   }
 
   .miniGrid {
@@ -436,24 +294,7 @@ const miniHref = (p: Project) => p.data.repo ?? p.data.demo ?? null;
   }
 
   .miniLinks {
-    display: inline-flex;
-    gap: var(--space-3);
     flex-shrink: 0;
-  }
-
-  .miniLinks a {
-    display: inline-flex;
-    color: var(--color-fg);
-    transition: color var(--transition-fast);
-  }
-
-  .miniLinks a:hover {
-    color: var(--color-accent);
-  }
-
-  .miniLinks svg {
-    width: 1rem;
-    height: 1rem;
   }
 
   .miniDescription {

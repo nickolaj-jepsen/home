@@ -25,6 +25,8 @@
     --z-raised: 1;
     --z-overlay: 10;
 
+    --page-width: 800px;
+
     --transition-fast: 0.1s ease-in;
     --transition-slow: 0.5s ease-in;
 

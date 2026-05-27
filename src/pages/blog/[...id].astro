@@ -2,10 +2,11 @@
 import { render } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
 import Box from "../../components/Box.astro";
-import Logo from "../../assets/logo.svg";
+import PageHeader from "../../components/PageHeader.astro";
+import PageBody from "../../components/PageBody.astro";
 import { getAllPosts, type BlogPost } from "../../lib/blog";
 import { buildToc } from "../../lib/toc";
-import "../../styles/prose.css";
+import { formatDate } from "../../lib/date";
 
 export async function getStaticPaths() {
   const posts = await getAllPosts();
@@ -20,27 +21,14 @@ const { post } = Astro.props;
 const { Content, headings } = await render(post);
 const toc = buildToc(headings);
 
-const dateFormatter = new Intl.DateTimeFormat("en-GB", { dateStyle: "long" });
-const publishedAtIso = post.data.publishedAt.toISOString().slice(0, 10);
-const publishedAtLabel = dateFormatter.format(post.data.publishedAt);
+const published = formatDate(post.data.publishedAt);
 ---
 
 <Layout title={post.data.title} description={post.data.description}>
   <div class="wrapper">
-    <Box class="header" transition:name="header-card">
-      <h1>{post.data.title}</h1>
-      <div class="meta">
-        <a href="/" class="homeLink">
-          <Logo
-            class="homeLogo"
-            role="img"
-            aria-label="Nickolaj Jepsen"
-          />
-          Nickolaj Jepsen
-        </a>
-        <time datetime={publishedAtIso}>{publishedAtLabel}</time>
-      </div>
-    </Box>
+    <PageHeader title={post.data.title} class="header">
+      <time datetime={published.iso}>{published.label}</time>
+    </PageHeader>
     {
       toc.length > 0 && (
         <div class="tocParent">
@@ -68,7 +56,7 @@ const publishedAtLabel = dateFormatter.format(post.data.publishedAt);
         </div>
       )
     }
-    <Box class="body" transition:name={`blog-post-${post.id}`}>
+    <PageBody class="body" prose transitionName={`blog-post-${post.id}`}>
       {
         toc.length > 0 && (
           <details class="tocMobile" aria-label="Table of contents">
@@ -93,61 +81,21 @@ const publishedAtLabel = dateFormatter.format(post.data.publishedAt);
         )
       }
       <Content />
-    </Box>
+    </PageBody>
   </div>
 </Layout>
 
 <style>
   .wrapper {
-    --blog-width: 800px;
-
     min-height: 100%;
     padding: var(--space-6) var(--space-6);
-    width: var(--blog-width);
+    width: var(--page-width);
     max-width: 100%;
     position: relative;
   }
 
   .header {
-    padding-top: var(--space-6);
-    padding-bottom: var(--space-6);
-    margin: 0 80px -40px 20px;
-    background-color: var(--color-bg-alt);
-    z-index: var(--z-overlay);
-    width: fit-content;
-    position: relative;
-  }
-
-  .body {
-    padding-top: 50px;
-    margin-bottom: 100px;
-    overflow-wrap: break-word;
-    overflow: hidden;
-    z-index: var(--z-base);
-    position: relative;
-  }
-
-  .meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-3);
-    font-size: 0.9rem;
-    color: var(--color-fg-muted);
-  }
-
-  .homeLink {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-1);
-    font-family: var(--font-brand);
-    font-weight: 700;
-  }
-
-  .homeLogo {
-    height: 20px;
-    width: 20px;
-    object-fit: contain;
+    margin-right: 80px;
   }
 
   .tocParent {

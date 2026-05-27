@@ -1,0 +1,66 @@
+---
+import Box from "./Box.astro";
+import Logo from "../assets/logo.svg";
+
+interface Props {
+  title: string;
+  class?: string;
+}
+
+const { title, class: className, ...rest } = Astro.props;
+---
+
+<Box
+  class:list={["pageHeader", className]}
+  transition:name="header-card"
+  {...rest}
+>
+  <h1>{title}</h1>
+  <div class="meta">
+    <a href="/" class="homeLink">
+      <Logo class="homeLogo" role="img" aria-label="Nickolaj Jepsen" />
+      Nickolaj Jepsen
+    </a>
+    <slot />
+  </div>
+</Box>
+
+<style>
+  .pageHeader {
+    position: relative;
+    z-index: var(--z-overlay);
+    margin-left: 20px;
+    margin-bottom: -40px;
+    max-width: calc(100% - 20px);
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-6);
+    background-color: var(--color-bg-alt);
+    width: fit-content;
+    min-height: 8rem;
+    box-sizing: border-box;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+    font-size: 0.9rem;
+    color: var(--color-fg-muted);
+  }
+
+  .homeLink {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-family: var(--font-brand);
+    font-weight: 700;
+  }
+
+  .homeLogo {
+    height: 20px;
+    width: 20px;
+    object-fit: contain;
+  }
+</style>
