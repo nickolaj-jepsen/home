@@ -47,7 +47,7 @@ const publishedAtLabel = dateFormatter.format(project.data.publishedAt);
         </a>
         <time datetime={publishedAtIso}>{publishedAtLabel}</time>
         <a href="/projects" class="backLink">
-          <Icon name="feather:arrow-left" />
+          <Icon name="feather:arrow-left" aria-hidden="true" />
           Projects
         </a>
         {
@@ -71,7 +71,7 @@ const publishedAtLabel = dateFormatter.format(project.data.publishedAt);
                   rel="noopener noreferrer"
                   aria-label={`${project.data.title} source on GitHub`}
                 >
-                  <Icon name="feather:github" />
+                  <Icon name="feather:github" aria-hidden="true" />
                 </a>
               )}
               {project.data.demo && (
@@ -81,7 +81,7 @@ const publishedAtLabel = dateFormatter.format(project.data.publishedAt);
                   rel="noopener noreferrer"
                   aria-label={`${project.data.title} live demo`}
                 >
-                  <Icon name="feather:external-link" />
+                  <Icon name="feather:external-link" aria-hidden="true" />
                 </a>
               )}
             </span>

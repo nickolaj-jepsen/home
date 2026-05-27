@@ -11,7 +11,7 @@ interface Props {
 }
 
 const {
-  title = "A Fireproof Website",
+  title = "Nickolaj Jepsen",
   description = "Completely fireproof, guaranteed.",
 } = Astro.props;
 ---
@@ -28,8 +28,9 @@ const {
     <ClientRouter />
   </head>
   <body>
-    <div class="wrapper"><slot /></div>
-    <div class="background" transition:persist>
+    <a href="#main-content" class="skipLink">Skip to content</a>
+    <main id="main-content" class="wrapper" tabindex="-1"><slot /></main>
+    <div class="background" transition:persist aria-hidden="true">
       <Picture
         src={background}
         formats={["avif", "webp"]}

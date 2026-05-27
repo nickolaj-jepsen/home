@@ -1,6 +1,6 @@
 :root {
     --color-accent: #f65e30;
-    --color-accent-alt: #dc7658;
+    --color-accent-alt: #ee8b6e;
     --color-bg: #1C1B1A;
     --color-bg-alt: #282726;
     --color-ui: #343331;
@@ -88,4 +88,44 @@ a {
 
 a:hover {
     color: var(--color-accent-alt);
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+}
+
+.skipLink {
+    position: fixed;
+    top: var(--space-2);
+    left: var(--space-2);
+    z-index: var(--z-overlay);
+    padding: var(--space-2) var(--space-3);
+    background-color: var(--color-bg-alt);
+    color: var(--color-fg);
+    font-family: var(--font-brand);
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--box-shadow);
+    transform: translateY(calc(-100% - var(--space-4)));
+    transition: transform var(--transition-fast);
+}
+
+.skipLink:focus-visible {
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }

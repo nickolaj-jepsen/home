@@ -54,7 +54,7 @@ const linkProps = external
         </div>
       </a>
     ) : (
-      <div class="feedLink">
+      <>
         {cover && (
           <div class="feedThumb">
             <Image src={cover} alt="" widths={[120, 240]} sizes="60px" />
@@ -72,7 +72,7 @@ const linkProps = external
             </time>
           )}
         </div>
-      </div>
+      </>
     )
   }
 </li>
@@ -80,6 +80,9 @@ const linkProps = external
 <style>
   .feedRow {
     display: flex;
+    gap: var(--space-3);
+    align-items: flex-start;
+    min-width: 0;
   }
 
   .feedRow + :global(.feedRow) {

@@ -46,8 +46,9 @@ const publishedAtLabel = dateFormatter.format(post.data.publishedAt);
       toc.length > 0 && (
         <div class="tocParent">
           <Box class="toc">
-            <h2 class="tocLabel">Contents</h2>
-            <ul>
+            <nav aria-labelledby="toc-heading">
+              <h2 class="tocLabel" id="toc-heading">Contents</h2>
+              <ul>
               {toc.map((lvl1) => (
                 <li>
                   <a href={`#${lvl1.id}`}>{lvl1.value}</a>
@@ -63,6 +64,7 @@ const publishedAtLabel = dateFormatter.format(post.data.publishedAt);
                 </li>
               ))}
             </ul>
+            </nav>
           </Box>
         </div>
       )
@@ -70,7 +72,7 @@ const publishedAtLabel = dateFormatter.format(post.data.publishedAt);
     <Box class="body">
       {
         toc.length > 0 && (
-          <details class="tocMobile">
+          <details class="tocMobile" aria-label="Table of contents">
             <summary>Contents</summary>
             <ul>
               {toc.map((lvl1) => (
@@ -335,6 +337,11 @@ const publishedAtLabel = dateFormatter.format(post.data.publishedAt);
         const active = startY < vh && endY > 0;
         for (const a of linkMap.get(h.id) ?? []) {
           a.classList.toggle("active", active);
+          if (active) {
+            a.setAttribute("aria-current", "location");
+          } else {
+            a.removeAttribute("aria-current");
+          }
         }
       }
     };

@@ -26,7 +26,7 @@ const projectHref = (p: (typeof pinnedProjects)[number]) => {
         transition:name="site-logo"
       />
       <h1 class="name">Nickolaj Jepsen</h1>
-      <h2 class="title">Software developer</h2>
+      <p class="title">Software developer</p>
       <div class="socials">
         <a
           href="https://github.com/nickolaj-jepsen"
@@ -34,7 +34,7 @@ const projectHref = (p: (typeof pinnedProjects)[number]) => {
           aria-label="Visit my gitHub"
           rel="noopener noreferrer"
         >
-          <Icon name="feather:github" />
+          <Icon name="feather:github" aria-hidden="true" />
         </a>
         <a
           href="mailto:nickolaj@fireproof.website"
@@ -42,7 +42,7 @@ const projectHref = (p: (typeof pinnedProjects)[number]) => {
           aria-label="Write me an email"
           rel="noopener noreferrer"
         >
-          <Icon name="feather:mail" />
+          <Icon name="feather:mail" aria-hidden="true" />
         </a>
         <a
           href="https://www.linkedin.com/in/nickolaj-jepsen/"
@@ -50,7 +50,7 @@ const projectHref = (p: (typeof pinnedProjects)[number]) => {
           aria-label="Visit my LinkedIn"
           rel="noopener noreferrer"
         >
-          <Icon name="feather:linkedin" />
+          <Icon name="feather:linkedin" aria-hidden="true" />
         </a>
       </div>
     </Box>
@@ -67,7 +67,7 @@ const projectHref = (p: (typeof pinnedProjects)[number]) => {
                   data-astro-reload
                   aria-label="RSS feed"
                 >
-                  <Icon name="feather:rss" />
+                  <Icon name="feather:rss" aria-hidden="true" />
                 </a>
               </h2>
               <ul class="feedList">
@@ -102,7 +102,7 @@ const projectHref = (p: (typeof pinnedProjects)[number]) => {
               </ul>
               <a class="feedAllLink" href="/projects">
                 View all projects
-                <Icon name="feather:arrow-right" />
+                <Icon name="feather:arrow-right" aria-hidden="true" />
               </a>
             </Box>
           )}
@@ -139,6 +139,7 @@ const projectHref = (p: (typeof pinnedProjects)[number]) => {
   }
 
   .title {
+    font-family: var(--font-brand);
     font-size: 1.2em;
     font-weight: 700;
   }
