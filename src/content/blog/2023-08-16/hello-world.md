@@ -1,6 +1,6 @@
 ---
 title: Hello world - Test post
-published: false
+draft: true
 ---
 
 # Headings

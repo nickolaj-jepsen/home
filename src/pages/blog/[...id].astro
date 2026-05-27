@@ -1,0 +1,180 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import type { MarkdownHeading } from "astro";
+import Layout from "../../layouts/Layout.astro";
+import Box from "../../components/Box.astro";
+import Logo from "../../assets/logo.svg";
+
+export async function getStaticPaths() {
+  const posts = await getCollection(
+    "blog",
+    ({ data }) => !data.draft || import.meta.env.DEV,
+  );
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+interface Props {
+  post: CollectionEntry<"blog">;
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+
+interface TocNode {
+  id: string;
+  value: string;
+  children: { id: string; value: string }[];
+}
+
+function nestHeadings(headings: MarkdownHeading[]): TocNode[] {
+  if (headings.length === 0) return [];
+  const minDepth = Math.min(...headings.map((h) => h.depth));
+  const childDepth = minDepth + 1;
+  const tree: TocNode[] = [];
+  for (const h of headings) {
+    if (h.depth === minDepth) {
+      tree.push({ id: h.slug, value: h.text, children: [] });
+    } else if (h.depth === childDepth && tree.length > 0) {
+      tree[tree.length - 1].children.push({ id: h.slug, value: h.text });
+    }
+  }
+  return tree;
+}
+
+const toc = nestHeadings(headings);
+---
+
+<Layout title={post.data.title}>
+  <div class="wrapper">
+    <Box class="header">
+      <h1>{post.data.title}</h1>
+      <span class="author">
+        Author:{" "}
+        <a href="/" class="authorLink">
+          <Logo class="authorImage" role="img" aria-label="" />
+          Nickolaj Jepsen
+        </a>
+      </span>
+    </Box>
+    {
+      toc.length > 0 && (
+        <div class="tocParent">
+          <Box class="toc">
+            <h2>Table of contents</h2>
+            <ul>
+              {toc.map((lvl1) => (
+                <li>
+                  <a href={`#${lvl1.id}`}>{lvl1.value}</a>
+                  {lvl1.children.length > 0 && (
+                    <ul>
+                      {lvl1.children.map((lvl2) => (
+                        <li>
+                          <a href={`#${lvl2.id}`}>{lvl2.value}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </Box>
+        </div>
+      )
+    }
+    <Box class="body">
+      <Content />
+    </Box>
+  </div>
+</Layout>
+
+<style>
+  .wrapper {
+    --blog-width: 800px;
+
+    min-height: 100%;
+    padding: 20px 20px;
+    width: var(--blog-width);
+    max-width: 100%;
+    position: relative;
+  }
+
+  :global(.header) {
+    margin: 0 80px -40px 20px;
+    background-color: var(--color-bg-alt);
+    z-index: 12;
+    width: fit-content;
+    position: relative;
+  }
+
+  :global(.body) {
+    padding-top: 50px;
+    margin-bottom: 100px;
+    overflow-wrap: break-word;
+    overflow: hidden;
+    z-index: 0;
+    position: relative;
+  }
+
+  :global(.body) > * {
+    margin-bottom: 1rem;
+  }
+
+  .author {
+    display: flex;
+    font-size: 0.9rem;
+  }
+
+  .authorLink {
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-content: baseline;
+    font: var(--font-brand);
+    font-weight: 700;
+  }
+
+  .authorImage {
+    margin-left: 2px;
+    height: 20px;
+    width: 20px;
+    object-fit: contain;
+  }
+
+  .tocParent {
+    --toc-width: 300px;
+    --toc-overlap: 60px;
+
+    display: none;
+    position: absolute;
+    top: 200px;
+    right: calc((var(--toc-width) - var(--toc-overlap)) * -1);
+    height: 100%;
+  }
+
+  :global(.toc) {
+    position: sticky;
+    display: flex;
+    flex-direction: column;
+    max-width: var(--toc-width);
+    top: 40px;
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+    z-index: 1;
+    left: 0;
+    background-color: var(--color-bg-alt);
+  }
+
+  @media (min-width: 1050px) {
+    .wrapper:has(.tocParent) {
+      margin-right: 260px;
+    }
+
+    .wrapper:has(.tocParent) > :global(.body) {
+      padding-right: 50px;
+    }
+
+    .tocParent {
+      display: block;
+    }
+  }
+</style>

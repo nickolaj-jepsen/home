@@ -1,29 +1,32 @@
-import { listBlogs } from "@/api/blog";
+import type { APIRoute } from "astro";
+import { getCollection } from "astro:content";
 import { Feed } from "feed";
-
-export const dynamic = 'force-static'
 
 const SITE_URL = "https://fireproof.website";
 
-export async function GET() {
-  const blogs = await listBlogs();
+export const GET: APIRoute = async () => {
+  const posts = (
+    await getCollection(
+      "blog",
+      ({ data }) => !data.draft || import.meta.env.DEV,
+    )
+  ).sort((a, b) => (a.id < b.id ? 1 : a.id > b.id ? -1 : 0));
 
   const feed = new Feed({
     title: "A fireproof website",
     link: SITE_URL,
     description: "A fireproof website",
-    feedLinks: {
-      atom: `${SITE_URL}/rss.xml`,
-    },
+    feedLinks: { atom: `${SITE_URL}/atom.xml` },
     id: SITE_URL,
     copyright: "All rights reserved 2023, Nickolaj Jepsen",
   });
 
-  blogs.forEach((article) => {
+  for (const post of posts) {
+    const date = post.id.split("/")[0];
     feed.addItem({
-      title: article.title,
-      link: `${SITE_URL}/blog/${article.date}/${article.slug}`,
-      date: new Date(article.date),
+      title: post.data.title,
+      link: `${SITE_URL}/blog/${post.id}`,
+      date: new Date(date),
       author: [
         {
           name: "Nickolaj Jepsen",
@@ -32,7 +35,7 @@ export async function GET() {
         },
       ],
     });
-  });
+  }
 
   feed.addContributor({
     name: "Nickolaj Jepsen",
@@ -41,8 +44,6 @@ export async function GET() {
   });
 
   return new Response(feed.atom1(), {
-    headers: {
-      "Content-Type": "text/xml",
-    },
+    headers: { "Content-Type": "text/xml" },
   });
-}
+};
