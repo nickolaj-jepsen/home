@@ -11,8 +11,13 @@ const dateFormatter = new Intl.DateTimeFormat("en-GB", { dateStyle: "long" });
 
 <Layout>
   <div class="wrapper">
-    <Box class="main">
-      <Logo class="logo" role="img" aria-label="pixel art of a flame" />
+    <Box class="main" transition:name="header-card">
+      <Logo
+        class="logo"
+        role="img"
+        aria-label="pixel art of a flame"
+        transition:name="site-logo"
+      />
       <h1 class="name">Nickolaj Jepsen</h1>
       <h2 class="title">Software developer</h2>
       <div class="socials">
@@ -47,7 +52,7 @@ const dateFormatter = new Intl.DateTimeFormat("en-GB", { dateStyle: "long" });
         <Box class="blogPosts">
           <h2 class="feedHeader">
             Latest blog posts
-            <a href="/rss.xml" target="_blank">
+            <a href="/rss.xml" target="_blank" data-astro-reload>
               <Icon name="feather:rss" />
             </a>
           </h2>

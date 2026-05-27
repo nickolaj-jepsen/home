@@ -1,5 +1,6 @@
 ---
 import { Font, Picture } from "astro:assets";
+import { ClientRouter } from "astro:transitions";
 import "../styles/reset.css";
 import "../styles/main.css";
 import background from "../assets/background.jpg";
@@ -24,10 +25,11 @@ const {
     <meta name="description" content={description} />
     <Font cssVariable="--font-brand" preload />
     <Font cssVariable="--font-body" preload />
+    <ClientRouter />
   </head>
   <body>
     <div class="wrapper"><slot /></div>
-    <div class="background">
+    <div class="background" transition:persist>
       <Picture
         src={background}
         formats={["avif", "webp"]}

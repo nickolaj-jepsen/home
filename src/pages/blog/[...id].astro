@@ -27,11 +27,16 @@ const publishedAtLabel = dateFormatter.format(post.data.publishedAt);
 
 <Layout title={post.data.title} description={post.data.description}>
   <div class="wrapper">
-    <Box class="header">
+    <Box class="header" transition:name="header-card">
       <h1>{post.data.title}</h1>
       <div class="meta">
         <a href="/" class="homeLink">
-          <Logo class="homeLogo" role="img" aria-label="Nickolaj Jepsen" />
+          <Logo
+            class="homeLogo"
+            role="img"
+            aria-label="Nickolaj Jepsen"
+            transition:name="site-logo"
+          />
           Nickolaj Jepsen
         </a>
         <time datetime={publishedAtIso}>{publishedAtLabel}</time>
@@ -272,23 +277,30 @@ const publishedAtLabel = dateFormatter.format(post.data.publishedAt);
 </style>
 
 <script>
-  const links = document.querySelectorAll<HTMLAnchorElement>(
-    ".toc a[href^='#'], .tocMobile a[href^='#']",
-  );
-  const linkMap = new Map<string, HTMLAnchorElement[]>();
-  for (const link of links) {
-    const id = decodeURIComponent(link.hash.slice(1));
-    if (!id) continue;
-    const arr = linkMap.get(id) ?? [];
-    arr.push(link);
-    linkMap.set(id, arr);
-  }
+  let cleanup: (() => void) | null = null;
 
-  const headings = Array.from(linkMap.keys())
-    .map((id) => document.getElementById(id))
-    .filter((el): el is HTMLElement => el !== null);
+  const setup = () => {
+    cleanup?.();
+    cleanup = null;
 
-  if (headings.length > 0) {
+    const links = document.querySelectorAll<HTMLAnchorElement>(
+      ".toc a[href^='#'], .tocMobile a[href^='#']",
+    );
+    const linkMap = new Map<string, HTMLAnchorElement[]>();
+    for (const link of links) {
+      const id = decodeURIComponent(link.hash.slice(1));
+      if (!id) continue;
+      const arr = linkMap.get(id) ?? [];
+      arr.push(link);
+      linkMap.set(id, arr);
+    }
+
+    const headings = Array.from(linkMap.keys())
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (headings.length === 0) return;
+
     interface HeadingInfo {
       el: HTMLElement;
       id: string;
@@ -330,5 +342,11 @@ const publishedAtLabel = dateFormatter.format(post.data.publishedAt);
     update();
     document.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update, { passive: true });
-  }
+    cleanup = () => {
+      document.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  };
+
+  document.addEventListener("astro:page-load", setup);
 </script>
