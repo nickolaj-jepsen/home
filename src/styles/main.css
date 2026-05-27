@@ -27,12 +27,55 @@
 
     --transition-fast: 0.1s ease-in;
     --transition-slow: 0.5s ease-in;
+
+    --scrollbar-size: 10px;
+    --scrollbar-thumb: rgba(218, 216, 206, 0.18);
+    --scrollbar-thumb-hover: rgba(218, 216, 206, 0.35);
+    --scrollbar-thumb-active: var(--color-accent);
 }
 
 html {
     background-color: var(--color-bg);
     color: var(--color-fg);
     scroll-behavior: smooth;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+    scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+    width: var(--scrollbar-size);
+    height: var(--scrollbar-size);
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    transition: background-color var(--transition-fast);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-thumb-hover);
+}
+
+::-webkit-scrollbar-thumb:active {
+    background-color: var(--scrollbar-thumb-active);
+}
+
+::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+@media (pointer: coarse) {
+    ::-webkit-scrollbar {
+        width: 0;
+        height: 0;
+    }
 }
 
 h1, h2, h3, h4, h5, h6 {
