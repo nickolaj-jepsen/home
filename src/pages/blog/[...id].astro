@@ -74,7 +74,7 @@ const toc = buildToc(headings);
     position: relative;
   }
 
-  :global(.header) {
+  .header {
     margin: 0 80px -40px 20px;
     background-color: var(--color-bg-alt);
     z-index: 12;
@@ -82,7 +82,7 @@ const toc = buildToc(headings);
     position: relative;
   }
 
-  :global(.body) {
+  .body {
     padding-top: 50px;
     margin-bottom: 100px;
     overflow-wrap: break-word;
@@ -91,50 +91,50 @@ const toc = buildToc(headings);
     position: relative;
   }
 
-  :global(.body) > * {
+  .body > * {
     margin-bottom: 1rem;
   }
 
-  :global(.body) {
+  .body {
     font-family: var(--font-body), system-ui, sans-serif;
     font-size: 1rem;
     line-height: 1.7;
   }
 
-  :global(.body > :first-child) {
+  .body > :first-child {
     margin-top: 0;
   }
 
-  :global(.body h1, .body h2, .body h3, .body h4, .body h5, .body h6) {
+  .body h1, .body h2, .body h3, .body h4, .body h5, .body h6 {
     margin-top: 2em;
     margin-bottom: 0.5em;
     line-height: 1.25;
     scroll-margin-top: 1rem;
   }
 
-  :global(.body h1) {
+  .body h1 {
     font-size: 2rem;
   }
-  :global(.body h2) {
+  .body h2 {
     font-size: 1.6rem;
   }
-  :global(.body h3) {
+  .body h3 {
     font-size: 1.3rem;
   }
-  :global(.body h4) {
+  .body h4 {
     font-size: 1.1rem;
   }
-  :global(.body h5, .body h6) {
+  .body h5, .body h6 {
     font-size: 1rem;
     font-weight: 700;
   }
 
-  :global(.body h1, .body h2) {
+  .body h1, .body h2 {
     border-bottom: 1px solid var(--color-ui);
     padding-bottom: 0.3em;
   }
 
-  :global(.body :not(pre) > code) {
+  .body :not(pre) > code {
     background: var(--color-ui);
     padding: 0.15em 0.4em;
     border-radius: 4px;
@@ -143,7 +143,7 @@ const toc = buildToc(headings);
     word-break: break-word;
   }
 
-  :global(.body pre) {
+  .body pre {
     padding: 1em 1.25em;
     border-radius: var(--border-radius);
     border: 1px solid var(--color-ui);
@@ -152,55 +152,55 @@ const toc = buildToc(headings);
     line-height: 1.5;
   }
 
-  :global(.body pre code) {
+  .body pre code {
     background: none;
     padding: 0;
     font-size: inherit;
   }
 
-  :global(.body blockquote) {
+  .body blockquote {
     border-left: 4px solid var(--color-accent);
     padding: 0.25em 1em;
     color: rgba(218, 216, 206, 0.85);
     font-style: italic;
   }
 
-  :global(.body blockquote > :last-child) {
+  .body blockquote > :last-child {
     margin-bottom: 0;
   }
 
-  :global(.body li) {
+  .body li {
     margin-bottom: 0.25em;
   }
 
-  :global(.body li > ul, .body li > ol) {
+  .body li > ul, .body li > ol {
     margin-top: 0.25em;
   }
 
-  :global(.body li > p) {
+  .body li > p {
     margin-bottom: 0.25em;
   }
 
-  :global(.body table) {
+  .body table {
     display: block;
     overflow-x: auto;
     max-width: 100%;
   }
 
-  :global(.body img) {
+  .body img {
     max-width: 100%;
     height: auto;
     border-radius: var(--border-radius);
     margin: 0.5em 0;
   }
 
-  :global(.body hr) {
+  .body hr {
     border: none;
     border-top: 1px solid var(--color-ui);
     margin: 2em 0;
   }
 
-  :global(.body kbd) {
+  .body kbd {
     background: var(--color-ui);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 4px;
@@ -210,18 +210,18 @@ const toc = buildToc(headings);
     box-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
   }
 
-  :global(.body details) {
+  .body details {
     border: 1px solid var(--color-ui);
     border-radius: var(--border-radius);
     padding: 0.5em 1em;
   }
 
-  :global(.body summary) {
+  .body summary {
     cursor: pointer;
     font-weight: 600;
   }
 
-  :global(.body sub, .body sup) {
+  .body sub, .body sup {
     line-height: 0;
   }
 
@@ -257,7 +257,7 @@ const toc = buildToc(headings);
     height: 100%;
   }
 
-  :global(.toc) {
+  .toc {
     position: sticky;
     display: flex;
     flex-direction: column;
@@ -275,7 +275,7 @@ const toc = buildToc(headings);
       margin-right: 260px;
     }
 
-    .wrapper:has(.tocParent) > :global(.body) {
+    .wrapper:has(.tocParent) > .body {
       padding-right: 50px;
     }
 
