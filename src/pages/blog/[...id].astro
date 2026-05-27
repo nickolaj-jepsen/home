@@ -41,7 +41,7 @@ const publishedAtLabel = dateFormatter.format(post.data.publishedAt);
       toc.length > 0 && (
         <div class="tocParent">
           <Box class="toc">
-            <h2>Table of contents</h2>
+            <h2 class="tocLabel">Contents</h2>
             <ul>
               {toc.map((lvl1) => (
                 <li>
@@ -66,7 +66,7 @@ const publishedAtLabel = dateFormatter.format(post.data.publishedAt);
       {
         toc.length > 0 && (
           <details class="tocMobile">
-            <summary>Table of contents</summary>
+            <summary>Contents</summary>
             <ul>
               {toc.map((lvl1) => (
                 <li>
@@ -103,6 +103,8 @@ const publishedAtLabel = dateFormatter.format(post.data.publishedAt);
   }
 
   .header {
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-6);
     margin: 0 80px -40px 20px;
     background-color: var(--color-bg-alt);
     z-index: var(--z-overlay);
@@ -164,6 +166,90 @@ const publishedAtLabel = dateFormatter.format(post.data.publishedAt);
     z-index: var(--z-raised);
     left: 0;
     background-color: var(--color-bg-alt);
+    padding: var(--space-4);
+  }
+
+  .tocLabel {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-fg-muted);
+    margin: 0 0 var(--space-3);
+  }
+
+  .toc ul,
+  .tocMobile ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .toc li,
+  .tocMobile li {
+    margin: 0;
+  }
+
+  .toc a,
+  .tocMobile a {
+    display: block;
+    padding: 0.35rem 0 0.35rem 0.75rem;
+    border-left: 2px solid var(--color-ui);
+    color: var(--color-fg);
+    text-decoration: none;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    transition:
+      color var(--transition-fast),
+      border-color var(--transition-fast);
+  }
+
+  .toc a:hover,
+  .toc a.active,
+  .tocMobile a:hover,
+  .tocMobile a.active {
+    color: var(--color-accent);
+    border-left-color: var(--color-accent);
+  }
+
+  .toc ul ul a,
+  .tocMobile ul ul a {
+    padding-left: calc(0.75rem + var(--space-4));
+  }
+
+  .tocMobile summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    list-style: none;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-fg-muted);
+  }
+
+  .tocMobile summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .tocMobile summary::after {
+    content: "";
+    width: 0;
+    height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 5px solid currentColor;
+    transition: transform var(--transition-fast);
+  }
+
+  .tocMobile[open] summary::after {
+    transform: rotate(180deg);
+  }
+
+  .tocMobile[open] ul {
+    margin-top: var(--space-3);
   }
 
   @media (min-width: 1050px) {
@@ -184,3 +270,65 @@ const publishedAtLabel = dateFormatter.format(post.data.publishedAt);
     }
   }
 </style>
+
+<script>
+  const links = document.querySelectorAll<HTMLAnchorElement>(
+    ".toc a[href^='#'], .tocMobile a[href^='#']",
+  );
+  const linkMap = new Map<string, HTMLAnchorElement[]>();
+  for (const link of links) {
+    const id = decodeURIComponent(link.hash.slice(1));
+    if (!id) continue;
+    const arr = linkMap.get(id) ?? [];
+    arr.push(link);
+    linkMap.set(id, arr);
+  }
+
+  const headings = Array.from(linkMap.keys())
+    .map((id) => document.getElementById(id))
+    .filter((el): el is HTMLElement => el !== null);
+
+  if (headings.length > 0) {
+    interface HeadingInfo {
+      el: HTMLElement;
+      id: string;
+      level: number;
+      endIndex: number;
+    }
+
+    const info: HeadingInfo[] = headings.map((el) => ({
+      el,
+      id: el.id,
+      level: parseInt(el.tagName.slice(1), 10),
+      endIndex: -1,
+    }));
+
+    for (let i = 0; i < info.length; i++) {
+      for (let j = i + 1; j < info.length; j++) {
+        if (info[j].level <= info[i].level) {
+          info[i].endIndex = j;
+          break;
+        }
+      }
+    }
+
+    const update = () => {
+      const vh = window.innerHeight;
+      for (const h of info) {
+        const startY = h.el.getBoundingClientRect().top;
+        const endY =
+          h.endIndex >= 0
+            ? info[h.endIndex].el.getBoundingClientRect().top
+            : Infinity;
+        const active = startY < vh && endY > 0;
+        for (const a of linkMap.get(h.id) ?? []) {
+          a.classList.toggle("active", active);
+        }
+      }
+    };
+
+    update();
+    document.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update, { passive: true });
+  }
+</script>
