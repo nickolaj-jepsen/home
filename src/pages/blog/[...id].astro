@@ -1,10 +1,10 @@
 ---
 import { render } from "astro:content";
-import type { MarkdownHeading } from "astro";
 import Layout from "../../layouts/Layout.astro";
 import Box from "../../components/Box.astro";
 import Logo from "../../assets/logo.svg";
 import { getAllPosts, type BlogPost } from "../../lib/blog";
+import { buildToc } from "../../lib/toc";
 
 export async function getStaticPaths() {
   const posts = await getAllPosts();
@@ -17,29 +17,7 @@ interface Props {
 
 const { post } = Astro.props;
 const { Content, headings } = await render(post);
-
-interface TocNode {
-  id: string;
-  value: string;
-  children: { id: string; value: string }[];
-}
-
-function nestHeadings(headings: MarkdownHeading[]): TocNode[] {
-  if (headings.length === 0) return [];
-  const minDepth = Math.min(...headings.map((h) => h.depth));
-  const childDepth = minDepth + 1;
-  const tree: TocNode[] = [];
-  for (const h of headings) {
-    if (h.depth === minDepth) {
-      tree.push({ id: h.slug, value: h.text, children: [] });
-    } else if (h.depth === childDepth && tree.length > 0) {
-      tree[tree.length - 1].children.push({ id: h.slug, value: h.text });
-    }
-  }
-  return tree;
-}
-
-const toc = nestHeadings(headings);
+const toc = buildToc(headings);
 ---
 
 <Layout title={post.data.title}>
