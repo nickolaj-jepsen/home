@@ -1,20 +1,18 @@
 ---
-import { getCollection, render, type CollectionEntry } from "astro:content";
+import { render } from "astro:content";
 import type { MarkdownHeading } from "astro";
 import Layout from "../../layouts/Layout.astro";
 import Box from "../../components/Box.astro";
 import Logo from "../../assets/logo.svg";
+import { getAllPosts, type BlogPost } from "../../lib/blog";
 
 export async function getStaticPaths() {
-  const posts = await getCollection(
-    "blog",
-    ({ data }) => !data.draft || import.meta.env.DEV,
-  );
+  const posts = await getAllPosts();
   return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
 }
 
 interface Props {
-  post: CollectionEntry<"blog">;
+  post: BlogPost;
 }
 
 const { post } = Astro.props;

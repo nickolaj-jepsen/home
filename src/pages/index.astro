@@ -1,13 +1,11 @@
 ---
-import { getCollection } from "astro:content";
 import { Icon } from "astro-icon/components";
 import Layout from "../layouts/Layout.astro";
 import Box from "../components/Box.astro";
 import Logo from "../assets/logo.svg";
+import { getAllPosts } from "../lib/blog";
 
-const blogPosts = (
-  await getCollection("blog", ({ data }) => !data.draft || import.meta.env.DEV)
-).sort((a, b) => (a.id < b.id ? 1 : a.id > b.id ? -1 : 0));
+const blogPosts = await getAllPosts();
 ---
 
 <Layout>
