@@ -2,11 +2,18 @@
 import { Icon } from "astro-icon/components";
 import Layout from "../layouts/Layout.astro";
 import Box from "../components/Box.astro";
+import FeedRow from "../components/FeedRow.astro";
 import Logo from "../assets/logo.svg";
 import { getAllPosts } from "../lib/blog";
+import { getPinnedProjects } from "../lib/projects";
 
-const blogPosts = await getAllPosts();
-const dateFormatter = new Intl.DateTimeFormat("en-GB", { dateStyle: "long" });
+const blogPosts = (await getAllPosts()).slice(0, 3);
+const pinnedProjects = await getPinnedProjects();
+
+const projectHref = (p: (typeof pinnedProjects)[number]) => {
+  if (p.data.tier === "featured") return `/projects/${p.id}`;
+  return p.data.repo ?? p.data.demo;
+};
 ---
 
 <Layout>
@@ -48,28 +55,58 @@ const dateFormatter = new Intl.DateTimeFormat("en-GB", { dateStyle: "long" });
       </div>
     </Box>
     {
-      blogPosts.length >= 1 && (
-        <Box class="blogPosts">
-          <h2 class="feedHeader">
-            Latest blog posts
-            <a href="/rss.xml" target="_blank" data-astro-reload>
-              <Icon name="feather:rss" />
-            </a>
-          </h2>
-          <ul>
-            {blogPosts.slice(0, 3).map((post) => (
-              <li>
-                <a href={`/blog/${post.id}`}>{post.data.title}</a>
-                <time
-                  datetime={post.data.publishedAt.toISOString().slice(0, 10)}
-                  class="postDate"
+      (blogPosts.length >= 1 || pinnedProjects.length >= 1) && (
+        <div class="feeds">
+          {blogPosts.length >= 1 && (
+            <Box class="feedCard">
+              <h2 class="feedHeader">
+                Blog posts
+                <a
+                  href="/rss.xml"
+                  target="_blank"
+                  data-astro-reload
+                  aria-label="RSS feed"
                 >
-                  {dateFormatter.format(post.data.publishedAt)}
-                </time>
-              </li>
-            ))}
-          </ul>
-        </Box>
+                  <Icon name="feather:rss" />
+                </a>
+              </h2>
+              <ul class="feedList">
+                {blogPosts.map((post) => (
+                  <FeedRow
+                    href={`/blog/${post.id}`}
+                    cover={post.data.cover}
+                    title={post.data.title}
+                    description={post.data.description}
+                    publishedAt={post.data.publishedAt}
+                  />
+                ))}
+              </ul>
+            </Box>
+          )}
+          {pinnedProjects.length >= 1 && (
+            <Box class="feedCard">
+              <h2 class="feedHeader">Projects</h2>
+              <ul class="feedList">
+                {pinnedProjects.map((p) => (
+                  <FeedRow
+                    href={projectHref(p)}
+                    external={p.data.tier === "mini"}
+                    cover={
+                      p.data.tier === "featured" ? p.data.cover : undefined
+                    }
+                    label={p.data.tier === "featured" ? "Featured" : "Mini"}
+                    title={p.data.title}
+                    description={p.data.description}
+                  />
+                ))}
+              </ul>
+              <a class="feedAllLink" href="/projects">
+                View all projects
+                <Icon name="feather:arrow-right" />
+              </a>
+            </Box>
+          )}
+        </div>
       )
     }
   </div>
@@ -81,12 +118,7 @@ const dateFormatter = new Intl.DateTimeFormat("en-GB", { dateStyle: "long" });
     gap: var(--space-6);
     flex-direction: column;
     align-items: center;
-  }
-
-  .blogPosts {
-    max-width: min(500px, 100%);
-    margin: var(--space-6);
-    background-color: var(--color-bg-alt);
+    width: 100%;
   }
 
   .main {
@@ -141,21 +173,76 @@ const dateFormatter = new Intl.DateTimeFormat("en-GB", { dateStyle: "long" });
     color: var(--color-accent);
   }
 
+  .feeds {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: var(--space-6);
+    padding: 0 var(--space-6);
+    width: 100%;
+    max-width: 1080px;
+  }
+
+  .feedCard {
+    flex: 1 1 320px;
+    max-width: 500px;
+    min-width: 0;
+    background-color: var(--color-bg-alt);
+  }
+
   .feedHeader {
     display: flex;
     gap: var(--space-3);
     align-items: center;
   }
 
-  .blogPosts li {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--space-3);
+  .feedHeader a {
+    display: inline-flex;
+    color: var(--color-fg);
+    transition: color var(--transition-fast);
   }
 
-  .postDate {
+  .feedHeader a:hover {
+    color: var(--color-accent);
+  }
+
+  .feedHeader svg {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  .feedList {
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin-top: var(--space-3);
+  }
+
+  .feedAllLink {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
     font-size: 0.85rem;
-    color: var(--color-fg-muted);
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--color-fg);
+    transition: color var(--transition-fast);
+  }
+
+  .feedAllLink:hover {
+    color: var(--color-accent);
+  }
+
+  .feedAllLink svg {
+    width: 0.9rem;
+    height: 0.9rem;
+    transition: transform var(--transition-fast);
+  }
+
+  .feedAllLink:hover svg {
+    transform: translateX(2px);
   }
 </style>
