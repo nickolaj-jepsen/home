@@ -23,7 +23,6 @@ const projectHref = (p: (typeof pinnedProjects)[number]) => {
         class="logo"
         role="img"
         aria-label="pixel art of a flame"
-        transition:name="site-logo"
       />
       <h1 class="name">Nickolaj Jepsen</h1>
       <p class="title">Software developer</p>
@@ -78,13 +77,14 @@ const projectHref = (p: (typeof pinnedProjects)[number]) => {
                     title={post.data.title}
                     description={post.data.description}
                     publishedAt={post.data.publishedAt}
+                    transitionName={`blog-post-${post.id}`}
                   />
                 ))}
               </ul>
             </Box>
           )}
           {pinnedProjects.length >= 1 && (
-            <Box class="feedCard">
+            <Box class="feedCard" transition:name="projects-card">
               <h2 class="feedHeader">Projects</h2>
               <ul class="feedList">
                 {pinnedProjects.map((p) => (
@@ -97,6 +97,11 @@ const projectHref = (p: (typeof pinnedProjects)[number]) => {
                     label={p.data.tier === "featured" ? "Featured" : "Mini"}
                     title={p.data.title}
                     description={p.data.description}
+                    transitionName={
+                      p.data.tier === "featured"
+                        ? `featured-card-${p.id}`
+                        : undefined
+                    }
                   />
                 ))}
               </ul>
@@ -132,6 +137,7 @@ const projectHref = (p: (typeof pinnedProjects)[number]) => {
     width: fit-content;
     max-width: 100%;
     margin: 60px 20px 0;
+    background-color: var(--color-bg-alt);
   }
 
   .name {
@@ -189,7 +195,6 @@ const projectHref = (p: (typeof pinnedProjects)[number]) => {
     flex: 1 1 320px;
     max-width: 500px;
     min-width: 0;
-    background-color: var(--color-bg-alt);
   }
 
   .feedHeader {

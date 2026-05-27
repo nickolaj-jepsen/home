@@ -10,6 +10,7 @@ interface Props {
   title: string;
   description?: string;
   publishedAt?: Date;
+  transitionName?: string;
 }
 
 const {
@@ -20,6 +21,7 @@ const {
   title,
   description,
   publishedAt,
+  transitionName,
 } = Astro.props;
 
 const dateFormatter = new Intl.DateTimeFormat("en-GB", { dateStyle: "long" });
@@ -31,7 +33,10 @@ const linkProps = external
   : {};
 ---
 
-<li class="feedRow">
+<li
+  class="feedRow"
+  style={transitionName ? `view-transition-name: ${transitionName}` : undefined}
+>
   {
     href ? (
       <a class="feedLink" href={href} {...linkProps}>

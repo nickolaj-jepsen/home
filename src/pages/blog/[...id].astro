@@ -35,7 +35,6 @@ const publishedAtLabel = dateFormatter.format(post.data.publishedAt);
             class="homeLogo"
             role="img"
             aria-label="Nickolaj Jepsen"
-            transition:name="site-logo"
           />
           Nickolaj Jepsen
         </a>
@@ -45,7 +44,7 @@ const publishedAtLabel = dateFormatter.format(post.data.publishedAt);
     {
       toc.length > 0 && (
         <div class="tocParent">
-          <Box class="toc">
+          <Box class="toc" transition:name="toc-sidebar">
             <nav aria-labelledby="toc-heading">
               <h2 class="tocLabel" id="toc-heading">Contents</h2>
               <ul>
@@ -69,7 +68,7 @@ const publishedAtLabel = dateFormatter.format(post.data.publishedAt);
         </div>
       )
     }
-    <Box class="body">
+    <Box class="body" transition:name={`blog-post-${post.id}`}>
       {
         toc.length > 0 && (
           <details class="tocMobile" aria-label="Table of contents">

@@ -30,7 +30,7 @@ There is no test suite.
 
 - `src/layouts/Layout.astro` wraps every page and enables `<ClientRouter />` SPA navigation.
 - The background `<Picture>` uses `transition:persist` so it survives navigations without re-rendering — keep this when editing the layout.
-- The home card and blog header share `transition:name="header-card"`, and the logo shares `transition:name="site-logo"`, to morph between the index and blog pages. Preserve these names when refactoring those components.
+- The home card and blog header share `transition:name="header-card"`. Preserve these names when refactoring those components.
 
 ### Styling
 
