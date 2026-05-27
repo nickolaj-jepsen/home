@@ -5,12 +5,10 @@ const { class: className, ...rest } = Astro.props;
 <div class:list={["box", className]} {...rest}><slot /></div>
 
 <style>
-  @layer component {
-    .box {
-      background-color: var(--color-bg);
-      border-radius: var(--border-radius);
-      box-shadow: var(--box-shadow);
-      padding: 2em;
-    }
+  .box {
+    background-color: var(--color-bg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    padding: 2em;
   }
 </style>
